@@ -1,65 +1,139 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import ServicesSection from "@/components/ServicesSection";
+import FloatingButtons from "@/components/FloatingButtons";
+import Footer from "@/components/Footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <Navbar />
+      <Hero />
+      <ServicesSection />
+      <WhyUsSection />
+      <ProcessSection />
+      <FinalCta />
+      <Footer />
+      <FloatingButtons />
+    </main>
+  );
+}
+
+function WhyUsSection() {
+  const items = [
+    {
+      number: "01",
+      title: "Planlı Operasyon",
+      text: "Taşıma öncesi ihtiyaç analizi yapılır, ekip ve araç planlaması netleştirilir.",
+    },
+    {
+      number: "02",
+      title: "Güvenli Paketleme",
+      text: "Eşyalarınız türüne göre doğru malzemelerle korunur ve taşımaya hazırlanır.",
+    },
+    {
+      number: "03",
+      title: "Zamanında Teslimat",
+      text: "Süreç boyunca kontrollü ilerlenir ve teslimat planlanan zamanda tamamlanır.",
+    },
+  ];
+
+  return (
+    <section className="bg-white py-24">
+      <div className="premium-container">
+        <div className="max-w-3xl">
+          <p className="section-eyebrow">Neden Biz?</p>
+          <h2 className="section-title">
+            Sadece taşıma değil, güven veren bir hizmet deneyimi.
+          </h2>
+          <p className="section-desc">
+            Premium lojistik anlayışımız; düzenli süreç yönetimi, profesyonel
+            ekip ve müşteri memnuniyeti üzerine kuruludur.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {items.map((item) => (
+            <div key={item.number} className="premium-card p-7">
+              <p className="text-sm font-black text-orange-500">
+                {item.number}
+              </p>
+              <h3 className="mt-5 text-2xl font-black tracking-tight text-slate-950">
+                {item.title}
+              </h3>
+              <p className="mt-4 leading-7 text-slate-600">{item.text}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+  );
+}
+
+function ProcessSection() {
+  const steps = [
+    "İhtiyacınızı analiz ediyoruz.",
+    "Size özel taşıma planı hazırlıyoruz.",
+    "Profesyonel paketleme ve yükleme yapıyoruz.",
+    "Güvenli teslimatla süreci tamamlıyoruz.",
+  ];
+
+  return (
+    <section className="bg-slate-950 py-24 text-white">
+      <div className="premium-container">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="section-eyebrow">Süreç Yönetimi</p>
+            <h2 className="mt-3 text-4xl font-black tracking-[-0.04em] md:text-5xl">
+              Her adım kontrollü, her detay planlı.
+            </h2>
+          </div>
+
+          <div className="grid gap-4">
+            {steps.map((step, index) => (
+              <div
+                key={step}
+                className="flex gap-5 rounded-3xl border border-white/10 bg-white/5 p-6"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-500 font-black">
+                  {index + 1}
+                </div>
+                <p className="text-lg font-bold text-slate-200">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="bg-white py-24">
+      <div className="premium-container">
+        <div className="overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-950 to-slate-800 p-8 text-white md:p-14">
+          <div className="max-w-3xl">
+            <p className="section-eyebrow">Teklif Al</p>
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] md:text-6xl">
+              Taşınma süreciniz için profesyonel destek alın.
+            </h2>
+            <p className="mt-6 text-lg leading-8 text-slate-300">
+              İhtiyacınızı bize iletin, size en uygun taşıma planını ve fiyat
+              teklifini hızlıca hazırlayalım.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <a href="/teklif-al" className="premium-button">
+                Teklif Formuna Git
+              </a>
+              <a href="tel:+905555555555" className="premium-outline-button">
+                Hemen Ara
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
